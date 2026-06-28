@@ -36,10 +36,11 @@ public class CheckoutTest extends BaseTest {
         CartPage cartPage = new CartPage(driver);
         cartPage.verifyProductsInCart(productData.getCheckoutProducts());
         cartPage.clickCheckout();
+        System.out.print("2");
 
 
         Customer customer = TestDataManager.getCustomerData().getDefaultCustomer();
-        System.out.print("2");
+        System.out.print("3");
 //      User user = TestDataManager.getUserData().getValidUser();
 
 
@@ -48,13 +49,15 @@ public class CheckoutTest extends BaseTest {
         CheckoutPage checkoutPage = new CheckoutPage(driver);
         checkoutPage.enterCustomerInfo(customer);
         checkoutPage.clickContinue();
+        System.out.print("4");
 
         CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
         checkoutOverviewPage.clickFinish();
+        System.out.print("5");
 
         CheckoutCompletedPage checkoutCompletedPage = new CheckoutCompletedPage(driver);
         Assert.assertTrue(checkoutCompletedPage.isOrderSuccessLabelDisplayed());
-
+        System.out.print("6");
 
 
 // Will update for add Single product later

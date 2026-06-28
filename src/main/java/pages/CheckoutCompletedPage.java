@@ -9,6 +9,7 @@ public class CheckoutCompletedPage extends BasePage{
     }
 
     public boolean isOrderSuccessLabelDisplayed() {
+        System.out.println(driver.getCurrentUrl());
         return isDisplayed(LBL_ORDER_SUCCESS);
     }
 

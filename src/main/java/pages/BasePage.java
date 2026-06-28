@@ -24,11 +24,11 @@ public class BasePage {
     }
 
     public String getText (By locator) {
-        return driver.findElement(locator).getText();
+        return waitForVisible(locator).getText();
     }
 
     public boolean isDisplayed (By locator) {
-        return driver.findElement(locator).isDisplayed();
+        return waitForVisible(locator).isDisplayed();
     }
 
     public WebElement waitForVisible (By locator) {
