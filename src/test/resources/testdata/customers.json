@@ -1,0 +1,13 @@
+{
+  "defaultCustomer": {
+    "firstName": "Hien",
+    "lastName": "Phan",
+    "postalCode": "123456"
+  },
+
+  "vipCustomer": {
+    "firstName": "HienVip",
+    "lastName": "Phan",
+    "postalCode": "123"
+  }
+}
