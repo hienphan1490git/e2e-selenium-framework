@@ -2,10 +2,17 @@
 
 <suite name="Automation Suite">
 
+    <listeners>
+
+        <listener class-name="listeners.TestListener"/>
+
+    </listeners>
+
     <test name="Login Test">
 
         <classes>
             <class name="tests.LoginTest"/>
+            <class name="tests.CheckoutTest"/>
         </classes>
 
     </test>

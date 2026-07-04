@@ -14,7 +14,12 @@ public class ConfigReader {
             throw new RuntimeException(e);
         }
     }
+
     public static String get (String key) {
         return properties.getProperty(key);
+    }
+
+    public static int getRetryCount() {
+        return Integer.parseInt(properties.getProperty("retry.count"));
     }
 }

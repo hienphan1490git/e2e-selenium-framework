@@ -4,16 +4,18 @@ import base.BaseTest;
 import config.ConfigReader;
 import constants.MessageConstants;
 import driver.DriverFactory;
+import listeners.RetryAnalyzer;
 import models.TestData;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.ProductPage;
+import utils.Log;
 import utils.TestDataManager;
 
 public class LoginTest extends BaseTest {
-    @Test
+    @Test(retryAnalyzer = RetryAnalyzer.class)
     public void loginSuccess() {
         WebDriver driver = DriverFactory.getDriver();
         driver.get(ConfigReader.get("baseUrl"));
@@ -29,8 +31,9 @@ public class LoginTest extends BaseTest {
         Assert.assertTrue(productPage.isProductPageDisplayed());
     }
 
-    @Test
+    @Test (retryAnalyzer = RetryAnalyzer.class)
     public void loginInvalidUser() {
+        Log.info("Open URL");
         WebDriver driver = DriverFactory.getDriver();
         driver.get(ConfigReader.get("baseUrl"));
 
@@ -38,14 +41,16 @@ public class LoginTest extends BaseTest {
         String userName = data.getInValidUser().getUserName();
         String passWord = data.getInValidUser().getPassWord();
 
+        Log.info("Login with invalid user");
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(userName, passWord);
 
+        Log.info("Verify error");
         String errorMessage = loginPage.getErrorMessage();
         Assert.assertEquals(errorMessage, MessageConstants.LOGIN_ERROR_INVALID_USER);
     }
 
-    @Test
+    @Test(retryAnalyzer = RetryAnalyzer.class)
     public void loginLockedUser() {
         WebDriver driver = DriverFactory.getDriver();
         driver.get(ConfigReader.get("baseUrl"));
@@ -59,5 +64,10 @@ public class LoginTest extends BaseTest {
 
         String errorMessage = loginPage.getErrorMessage();
         Assert.assertTrue(errorMessage.contains(MessageConstants.LOGIN_ERROR_LOCKED_USER));
+    }
+
+    @Test (retryAnalyzer = RetryAnalyzer.class)
+    public void testAnalyzer () {
+        Assert.assertTrue(false);
     }
 }

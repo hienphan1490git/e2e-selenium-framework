@@ -3,6 +3,7 @@ package pages;
 import locators.ProductPageLocator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.Log;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ public class ProductPage extends BasePage{
     }
 
     public boolean isProductPageDisplayed() {
+        Log.info("Check Product page is visible");
         return isDisplayed(LBL_HOMEPAGE_TITLE);
     }
 
@@ -22,10 +24,12 @@ public class ProductPage extends BasePage{
     }
 
     public void addSingleProductToCart(String productName) {
+        Log.info("Add Single product to cart");
         click(getAddToCartButton(productName));
     }
 
     public void addMultipleProductToCart(List<String> productNames) {
+        Log.info("Add multiple products to cart");
         for (String productName : productNames) {
             addSingleProductToCart(productName);
         }

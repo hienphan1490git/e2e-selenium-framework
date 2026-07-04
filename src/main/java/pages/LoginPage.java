@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.WebDriver;
 import static locators.LoginPageLocator.*;
+import utils.Log;
 
 public class LoginPage extends BasePage{
     public LoginPage (WebDriver driver) {
@@ -9,6 +10,7 @@ public class LoginPage extends BasePage{
     }
 
     public void login (String userName, String password) {
+        Log.info("Login");
         type(TXT_USERNAME, userName);
         type(TXT_PASSWORD, password);
         click(BTN_LOGIN);
