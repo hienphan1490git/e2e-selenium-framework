@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import utils.Log;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static locators.ProductPageLocator.*;
 
@@ -28,11 +29,15 @@ public class ProductPage extends BasePage{
         click(getAddToCartButton(productName));
     }
 
-    public void addMultipleProductToCart(List<String> productNames) {
+    public void addMultipleProductToCart(List<String> productList) {
         Log.info("Add multiple products to cart");
-        for (String productName : productNames) {
+        for (String productName : productList) {
             addSingleProductToCart(productName);
         }
+    }
+
+    public String getRandomSingleProduct(List<String> productList) {
+        return productList.get(ThreadLocalRandom.current().nextInt(productList.size()));
     }
 
     public void openCart() {
